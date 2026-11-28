@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env*
+state/
+logs/
+config/*.json
+!config/*.example.json
+**/ku-auth*.json
+**/ku-credentials.json
+plan*.json
+*enrollment-plan*.json
