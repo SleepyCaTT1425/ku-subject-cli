@@ -1,29 +1,34 @@
 # KU Subject CLI
 
-A Python CLI for querying MY.KU course data in batches. It surfaces course sections,
-meeting times and seat counts. Authenticated record lookups cover announcements,
-grades, enrollment history, exam rooms, scores, prerequisites, and registration windows.
+**English** · [ภาษาไทย](README.th.md)
 
-## Offline demo
+Query MY.KU course offerings and academic records from a Python CLI, with results that an agent can use to answer questions across courses.
 
-Install the dependencies and run `python demo.py`. It demonstrates filtering a single
-announcement feed for multiple course codes, including a missing match, with fictional records.
-It needs no KU account or API access.
+## Demo · Ask Codex
+
+Two illustrated chat workflows using fictional data.
+
+### 1. Check announcements for registered courses
+
+![Illustrated Codex workflow with two course announcements and one course without a match](docs/portfolio/announcements.png)
+
+`enrollment-history` reads course codes via `searchEnrollResult`. `announcements` fetches the account's term feed once via `getAnnounceStd` and filters it locally. Run `python demo.py` after installing dependencies to reproduce the offline announcement filter.
+
+### 2. Check seats in a section
+
+![Illustrated Codex workflow showing 18 registrations out of 30 seats](docs/portfolio/seats.png)
+
+`ku_subject.py` reads section times and capacity via `openSubjectForEnroll`. This example has 12 seats available.
 
 ## Setup
 
-Python 3.10+ is required. Install dependencies with `python -m pip install -r requirements.txt`.
-For local browser-backed authentication install Chromium with `python -m playwright install chromium`.
+Requires Python 3.10+. Install dependencies with `python -m pip install -r requirements.txt`. The offline demo requires no KU account or network call to MY.KU.
 
-Live queries require an authorized KU account and a legitimate MY.KU application key.
-Set `KU_APP_KEY` in the local environment. For the existing automated login flow,
-copy `config/ku-credentials.example.json` to `config/ku-credentials.json` and fill
-the values on your own machine. Treat the file as a local secret. Authentication
-creates local session state. Keep credentials, session state and real response data out of Git.
+For live queries, use an authorized KU account and set `KU_APP_KEY` locally. Install the browser runtime with `python -m playwright install chromium`. Copy `config/ku-credentials.example.json` to `config/ku-credentials.json` and fill in your local values. Keep credentials and session files out of Git.
 
 ```sh
 python ku_subject.py --help
 python ku_records.py --help
 ```
 
-See [the records command guide](docs/agent-runtimes/ku-records.md) for examples.
+The [records command guide](docs/agent-runtimes/ku-records.md) covers grades, prerequisites, registration history and more.
