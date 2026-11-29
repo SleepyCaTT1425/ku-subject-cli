@@ -6,19 +6,19 @@ Query MY.KU course offerings and academic records from a Python CLI, with result
 
 ## Demo · Ask Codex
 
-Two illustrated chat workflows using fictional data.
+These screenshots show actual Codex sessions using KU Subject CLI. The results reflect MY.KU at the time of capture.
 
-### 1. Check announcements for registered courses
+### 1. Check term announcements
 
-![Illustrated Codex workflow with two course announcements and one course without a match](docs/portfolio/announcements.png)
+![Codex summarizes three MY.KU announcements for semester 2569/2](docs/portfolio/announcements.png)
 
-`enrollment-history` reads course codes via `searchEnrollResult`. `announcements` fetches the account's term feed once via `getAnnounceStd` and filters it locally. Run `python demo.py` after installing dependencies to reproduce the offline announcement filter.
+`ku_records.py announcements` uses `getAnnounceStd` to fetch the account's announcement feed for the selected term. Codex summarizes the three Google Classroom notices shown here.
 
-### 2. Check seats in a section
+### 2. Review course and enrollment status
 
-![Illustrated Codex workflow showing 18 registrations out of 30 seats](docs/portfolio/seats.png)
+![Codex summarizes registered credits, sections, seats and course announcements](docs/portfolio/seats.png)
 
-`ku_subject.py` reads section times and capacity via `openSubjectForEnroll`. This example has 12 seats available.
+Codex combines `enrollment-history` (`searchEnrollResult`), section lookups (`openSubjectForEnroll`) and the announcement feed. The screenshot shows the enrollment summary and the first rows of the section table.
 
 ## Setup
 
